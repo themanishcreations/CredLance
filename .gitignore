@@ -18,3 +18,9 @@ backend/credlance.db
 dist/
 build/
 coverage/
+ai/data/raw/
+ai/data/processed/
+ai/models/
+backend/app/ml/artifacts/*.joblib
+backend/app/ml/artifacts/*.pkl
+backend/app/ml/artifacts/*.json

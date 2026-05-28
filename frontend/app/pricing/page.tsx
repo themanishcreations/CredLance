@@ -53,6 +53,21 @@ export default function PricingPage() {
               <h2 className="mt-1 text-4xl font-semibold">{result.status}</h2>
               <p className="mt-4 text-lg">{formatMoney(result.fair_min, result.currency)} - {formatMoney(result.fair_max, result.currency)}</p>
               <p className="mt-3 text-sm text-muted-foreground">{result.recommendation}</p>
+              <div className="mt-4 rounded-md border bg-muted/30 p-3 text-sm">
+                <p><span className="text-muted-foreground">Prediction source:</span> {result.prediction_source}</p>
+                {result.model_version && <p><span className="text-muted-foreground">Model:</span> {result.model_version}</p>}
+                {result.fallback_reason && <p className="text-amber-500"><span className="text-muted-foreground">Fallback:</span> {result.fallback_reason}</p>}
+              </div>
+              {result.feature_drivers?.length > 0 && (
+                <div className="mt-4">
+                  <p className="mb-2 text-sm font-medium">Feature drivers</p>
+                  <div className="flex flex-wrap gap-2">
+                    {result.feature_drivers.map((driver: string) => (
+                      <span key={driver} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{driver}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-5 grid gap-2 sm:grid-cols-3">
                 {Object.entries(result.converted).map(([code, value]) => <div key={code} className="rounded-md border p-3 text-sm"><span className="text-muted-foreground">{code}</span><p className="font-medium">{value as string}</p></div>)}
               </div>

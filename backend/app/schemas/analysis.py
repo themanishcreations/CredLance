@@ -64,6 +64,10 @@ class PricingResult(AgentResult):
     status: str
     recommendation: str
     converted: dict[str, str]
+    prediction_source: str
+    model_version: str | None = None
+    feature_drivers: list[str] = []
+    fallback_reason: str | None = None
 
 
 class CommunicationRequest(BaseModel):

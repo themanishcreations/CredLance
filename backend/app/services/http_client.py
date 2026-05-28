@@ -4,7 +4,7 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 class ExternalHttpClient:
     def __init__(self) -> None:
-        self.timeout = httpx.Timeout(20.0)
+        self.timeout = httpx.Timeout(8.0)
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=0.4, min=0.4, max=3))
     async def get_json(self, url: str, headers: dict | None = None, params: dict | None = None) -> dict:

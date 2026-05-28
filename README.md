@@ -6,6 +6,7 @@ Credlance is an AI-powered freelancer verification, pricing intelligence, and hi
 
 - Next.js 15 frontend with TypeScript, TailwindCSS, shadcn-style components, Framer Motion, Recharts, Zustand, Clerk provider, dark mode, and multi-currency selector.
 - FastAPI backend with modular AI agents, async external API clients, rate limiting, CORS, SQLAlchemy models, and development-time schema creation.
+- Local ML pricing ensemble with XGBoost, random forest, ridge regression, TF-IDF text features, and heuristic fallback.
 - PostgreSQL schema in `database/schema.sql`.
 - AI pipeline documentation in `ai/agents.md`.
 - Environment-driven integrations for Clerk, Supabase Storage, OpenAI, DeepSeek, GitHub, HuggingFace, OCR.Space, Microlink, ScreenshotOne, and ExchangeRate.host.
@@ -69,6 +70,41 @@ Run `database/schema.sql` against PostgreSQL, or let SQLAlchemy create tables in
 3. Calculate rate fairness in Pricing Insights.
 4. Review reports, notes, comparison rows, PDF/share/email actions, and final recommendation structure.
 
-## Future Model Training
+## ML Pricing Ensemble
 
-The pricing interface is already separated from the UI and API contract, so the heuristic engine can be replaced by XGBoost later using Upwork/Freelancer market data without changing frontend calls.
+Credlance uses APIs for live evidence and a local model artifact for repeatable pricing prediction. If the model artifact is missing, the backend still runs and clearly reports `heuristic_fallback`.
+
+### Kaggle Setup
+
+Create a Kaggle API token, then set:
+
+```bash
+set KAGGLE_USERNAME=your_username
+set KAGGLE_KEY=your_key
+```
+
+Download public training data:
+
+```bash
+python ai/download_datasets.py
+```
+
+Train the ensemble:
+
+```bash
+python ai/train_pricing_ensemble.py
+```
+
+Evaluate the saved artifact:
+
+```bash
+python ai/evaluate_models.py
+```
+
+The training pipeline uses Kaggle data when credentials/data are available, and a bootstrap seed dataset otherwise. Raw datasets and generated artifacts are ignored by Git.
+
+Optional deep embedding features can be installed separately with:
+
+```bash
+pip install -r backend/requirements-nlp.txt
+```
