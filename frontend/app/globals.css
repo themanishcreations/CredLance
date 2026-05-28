@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 30% 98%;
+  --foreground: 222 47% 11%;
+  --muted: 210 24% 93%;
+  --muted-foreground: 215 16% 39%;
+  --border: 214 22% 88%;
+  --input: 214 22% 88%;
+  --primary: 246 70% 58%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 172 66% 40%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+}
+
+.dark {
+  --background: 224 29% 7%;
+  --foreground: 220 23% 96%;
+  --muted: 224 20% 14%;
+  --muted-foreground: 220 12% 68%;
+  --border: 225 18% 20%;
+  --input: 225 18% 20%;
+  --primary: 247 79% 69%;
+  --primary-foreground: 224 29% 7%;
+  --accent: 174 73% 44%;
+  --accent-foreground: 224 29% 7%;
+  --destructive: 0 73% 58%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.surface {
+  background: color-mix(in srgb, hsl(var(--background)) 92%, hsl(var(--muted)));
+}

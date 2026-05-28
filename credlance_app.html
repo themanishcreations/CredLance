@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credlance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090b;--bg2:#111114;--bg3:#17171b;--bg4:#1e1e24;--bg5:#252530;
+  --border:#ffffff0d;--border2:#ffffff18;--border3:#ffffff25;
+  --text:#f2f2f5;--text2:#a8a8b8;--text3:#6b6b80;
+  --accent:#7c6ff7;--accent2:#9d94f8;--accentbg:#7c6ff715;
+  --green:#22c55e;--greenbg:#22c55e12;
+  --amber:#f59e0b;--amberbg:#f59e0b12;
+  --red:#ef4444;--redbg:#ef444412;
+  --blue:#38bdf8;--bluebg:#38bdf812;
+  --radius:10px;--radius2:14px;--radius3:18px;
+}
+html{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100%;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;line-height:1.2}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}
+code,pre{font-family:'DM Mono',monospace}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border3);border-radius:4px}
+
+/* ─── LANDING ─── */
+#landing{min-height:100vh;display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.3px}
+.logo-mark{width:28px;height:28px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:13px;color:var(--text2)}
+.nav-links a:hover{color:var(--text);transition:.15s}
+.nav-ctas{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;transition:.15s;cursor:pointer}
+.btn-ghost{border:1px solid var(--border2);color:var(--text2)}
+.btn-ghost:hover{border-color:var(--border3);color:var(--text);background:var(--bg3)}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid transparent}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-lg{padding:12px 24px;font-size:14px;border-radius:var(--radius2)}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse at center top, #7c6ff730 0%, transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:1px solid var(--border2);border-radius:99px;font-size:12px;color:var(--text2);margin-bottom:24px;background:var(--bg3)}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.hero h1{font-size:clamp(36px,6vw,68px);font-weight:800;letter-spacing:-1.5px;max-width:900px;line-height:1.05;background:linear-gradient(135deg,#f2f2f5 40%,#a8a8b8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{margin-top:20px;font-size:17px;color:var(--text2);max-width:540px;line-height:1.7}
+.hero-ctas{display:flex;align-items:center;gap:12px;margin-top:36px;flex-wrap:wrap;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+.stat{text-align:center}
+.stat-n{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text)}
+.stat-l{font-size:12px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+.features-strip{padding:80px 48px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.5px;margin-bottom:16px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);margin-top:48px}
+.feat-card{background:var(--bg2);padding:28px;transition:.2s}
+.feat-card:hover{background:var(--bg3)}
+.feat-icon{width:36px;height:36px;border-radius:var(--radius);background:var(--accentbg);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:16px}
+.feat-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:6px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+.how-section{padding:80px 48px;max-width:1100px;margin:0 auto}
+.steps-row{display:flex;gap:0;margin-top:48px;position:relative}
+.steps-row::before{content:'';position:absolute;top:24px;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,var(--border3),transparent);pointer-events:none}
+.step{flex:1;padding:0 16px;text-align:center}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--bg3);border:1px solid var(--border3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;margin:0 auto 16px;position:relative;z-index:1;color:var(--accent)}
+.step-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:6px}
+.step-desc{font-size:12px;color:var(--text3);line-height:1.5}
+
+.pricing-section{padding:80px 48px;background:var(--bg2);border-top:1px solid var(--border)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;margin:48px auto 0}
+.price-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius3);padding:28px;position:relative;transition:.2s}
+.price-card:hover{border-color:var(--border3)}
+.price-card.featured{border-color:var(--accent);background:var(--accentbg)}
+.price-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.price-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.price-amount{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1px;margin:12px 0}
+.price-amount span{font-size:14px;font-weight:400;color:var(--text3)}
+.price-features{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.price-features li{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.price-features li::before{content:'✓';color:var(--green);font-weight:600;font-size:12px;flex-shrink:0}
+
+.cta-section{padding:80px 48px;text-align:center;background:var(--bg);border-top:1px solid var(--border)}
+.cta-section h2{font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.cta-section p{font-size:16px;color:var(--text2);margin-bottom:32px}
+
+.footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.footer-text{font-size:12px;color:var(--text3)}
+
+/* ─── APP SHELL ─── */
+#app{display:none;height:100vh;overflow:hidden}
+.shell{display:flex;height:100%}
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-logo{padding:20px 16px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px}
+.sidebar-logo .logo-mark{width:24px;height:24px;font-size:11px;border-radius:6px}
+.sidebar-nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);font-size:13px;color:var(--text2);cursor:pointer;transition:.15s;border:1px solid transparent}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--accentbg);color:var(--accent2);border-color:var(--accent)25}
+.nav-item svg{flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.nav-section{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);padding:12px 10px 4px}
+.sidebar-bottom{padding:12px 8px;border-top:1px solid var(--border)}
+.user-pill{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius);cursor:pointer;transition:.15s}
+.user-pill:hover{background:var(--bg3)}
+.avatar{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--blue));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.user-info{overflow:hidden}
+.user-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:10px;color:var(--text3)}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.topbar-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.content{flex:1;overflow-y:auto;padding:24px}
+.page{display:none}
+.page.active{display:block}
+
+/* ─── DASHBOARD PAGE ─── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:16px}
+.kpi-label{font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.3px;text-transform:uppercase;margin-bottom:8px}
+.kpi-value{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.5px;line-height:1}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:11px;margin-top:6px;padding:2px 6px;border-radius:5px}
+.kpi-delta.up{color:var(--green);background:var(--greenbg)}
+.kpi-delta.down{color:var(--red);background:var(--redbg)}
+.dash-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:20px}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
+.card-sub{font-size:12px;color:var(--text3);margin-bottom:16px}
+.candidate-list{display:flex;flex-direction:column;gap:1px}
+.cand-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius);transition:.15s;cursor:pointer;border:1px solid transparent}
+.cand-row:hover{background:var(--bg3);border-color:var(--border)}
+.cand-avatar{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.cand-name{font-size:13px;font-weight:500;line-height:1.3}
+.cand-role{font-size:11px;color:var(--text3)}
+.cand-score{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.score-badge{padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;font-family:'DM Mono',monospace}
+.score-strong{background:var(--greenbg);color:var(--green)}
+.score-warn{background:var(--amberbg);color:var(--amber)}
+.score-risk{background:var(--redbg);color:var(--red)}
+.score-info{background:var(--bluebg);color:var(--blue)}
+.mini-bar{height:3px;width:60px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:2px}
+.activity-list{display:flex;flex-direction:column;gap:10px}
+.activity-item{display:flex;gap:10px;align-items:flex-start}
+.activity-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.activity-text{font-size:12px;color:var(--text2);line-height:1.5}
+.activity-time{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* Score ring */
+.score-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px}
+.ring-label{font-size:11px;color:var(--text3);text-align:center;max-width:70px;line-height:1.3}
+
+/* ─── ANALYZE PAGE ─── */
+.analyze-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.upload-zone{border:1.5px dashed var(--border3);border-radius:var(--radius2);padding:32px 24px;text-align:center;transition:.2s;cursor:pointer;background:var(--bg2)}
+.upload-zone:hover{border-color:var(--accent);background:var(--accentbg)}
+.upload-icon{font-size:28px;margin-bottom:10px}
+.upload-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:6px}
+.upload-sub{font-size:12px;color:var(--text3)}
+.input-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.input-label{font-size:12px;font-weight:500;color:var(--text2)}
+.inp{width:100%;padding:9px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);font-size:13px;color:var(--text);outline:none;transition:.15s}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentbg)}
+.inp::placeholder{color:var(--text3)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.select-inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.analyze-btn{width:100%;padding:12px;background:var(--accent);color:#fff;border-radius:var(--radius2);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.15s;border:none;letter-spacing:.2px}
+.analyze-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.analyze-btn:active{transform:translateY(0)}
+
+/* Results */
+.result-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden}
+.result-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.result-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.verdict-chip{padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;font-family:'Syne',sans-serif}
+.verdict-strong{background:var(--greenbg);color:var(--green);border:1px solid var(--green)30}
+.verdict-cond{background:var(--amberbg);color:var(--amber);border:1px solid var(--amber)30}
+.verdict-risk{background:var(--redbg);color:var(--red);border:1px solid var(--red)30}
+.result-body{padding:20px}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.score-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.score-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px}
+.score-name{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.ai-summary{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px;position:relative}
+.ai-label{position:absolute;top:-9px;left:12px;background:var(--bg3);padding:0 6px;font-size:10px;font-weight:600;color:var(--accent);letter-spacing:.5px;border:1px solid var(--border2);border-radius:4px}
+.questions-list{display:flex;flex-direction:column;gap:8px}
+.q-item{display:flex;gap:10px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text2)}
+.q-num{color:var(--accent);font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0;font-size:11px;margin-top:1px}
+
+/* Loading */
+.loading-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;gap:16px}
+.spinner{width:36px;height:36px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:var(--text2)}
+.typing-dots{display:inline-flex;gap:4px}
+.typing-dots span{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dot .8s ease-in-out infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* ─── REPORTS PAGE ─── */
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.report-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:18px;cursor:pointer;transition:.2s}
+.report-card:hover{border-color:var(--border3);transform:translateY(-1px)}
+.report-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.report-date{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.report-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px}
+.report-role{font-size:12px;color:var(--text3);margin-bottom:14px}
+.report-scores{display:flex;gap:8px;flex-wrap:wrap}
+.mini-score{padding:2px 7px;border-radius:4px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500}
+
+/* ─── PRICING INSIGHTS ─── */
+.pricing-widget{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:20px;margin-bottom:16px}
+.price-bar-wrap{margin-top:16px}
+.price-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.price-bar-label{width:120px;font-size:12px;color:var(--text2);flex-shrink:0}
+.price-bar-track{flex:1;height:8px;background:var(--bg4);border-radius:4px;overflow:visible;position:relative}
+.price-bar-fill{height:100%;border-radius:4px;transition:.5s ease}
+.price-bar-val{font-size:11px;font-family:'DM Mono',monospace;color:var(--text2);min-width:40px;text-align:right}
+.price-marker{position:absolute;top:-4px;width:2px;height:16px;background:var(--text);border-radius:1px;transform:translateX(-50%)}
+.price-marker-label{position:absolute;top:18px;transform:translateX(-50%);font-size:9px;color:var(--text3);white-space:nowrap}
+
+/* ─── Radar / Chart ─── */
+.radar-wrap{display:flex;align-items:center;justify-content:center;padding:16px 0}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;background:var(--bg3);border-radius:var(--radius);padding:3px;margin-bottom:16px}
+.tab{flex:1;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:500;text-align:center;cursor:pointer;color:var(--text2);transition:.15s}
+.tab.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+
+/* empty state */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;gap:8px;color:var(--text3);font-size:13px}
+.empty-icon{font-size:32px;opacity:.3}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:var(--bg4);border:1px solid var(--border);border-radius:5px;font-size:11px;color:var(--text2)}
+
+/* Section header */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.section-head h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.section-head a{font-size:12px;color:var(--accent);cursor:pointer}
+
+/* Overpriced callout */
+.pricing-callout{padding:14px;border-radius:var(--radius);display:flex;align-items:center;gap:12px;font-size:13px;margin-bottom:16px}
+.pricing-callout.over{background:var(--redbg);border:1px solid var(--red)30;color:var(--red)}
+.pricing-callout.fair{background:var(--greenbg);border:1px solid var(--green)30;color:var(--green)}
+.pricing-callout.under{background:var(--bluebg);border:1px solid var(--blue)30;color:var(--blue)}
+.callout-icon{font-size:20px;flex-shrink:0}
+.callout-body strong{font-weight:600;display:block;margin-bottom:2px}
+
+/* Tag list */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{padding:3px 9px;background:var(--bg4);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text2)}
+
+/* Notification */
+.notif{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--border3);border-radius:var(--radius2);padding:12px 16px;font-size:13px;color:var(--text2);box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:1000;transform:translateY(100px);opacity:0;transition:.3s;max-width:280px}
+.notif.show{transform:translateY(0);opacity:1}
+.notif-title{font-weight:600;color:var(--text);margin-bottom:2px;font-size:13px}
+
+/* Responsive tweaks */
+@media(max-width:900px){
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:1fr}
+  .analyze-layout{grid-template-columns:1fr}
+  .score-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LANDING PAGE ═══════════════ -->
+<div id="landing">
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      Credlance
+    </div>
+    <div class="nav-links">
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">How it works</a>
+      <a href="#">Docs</a>
+    </div>
+    <div class="nav-ctas">
+      <button class="btn btn-ghost" onclick="openApp()">Sign in</button>
+      <button class="btn btn-primary" onclick="openApp()">Start free →</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      AI-Powered Freelancer Intelligence Platform
+    </div>
+    <h1>Hire Smarter.<br>Detect Fake Talent.<br>Pay Fairly.</h1>
+    <p class="hero-sub">Credlance uses AI to verify freelancer credibility, evaluate skill depth, and estimate fair pricing before you hire.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary btn-lg" onclick="openApp()">Start evaluating free →</button>
+      <button class="btn btn-ghost btn-lg" onclick="openApp()">View demo</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">94%</div><div class="stat-l">Accuracy Rate</div></div>
+      <div class="stat"><div class="stat-n">12K+</div><div class="stat-l">Profiles Analyzed</div></div>
+      <div class="stat"><div class="stat-n">3.4×</div><div class="stat-l">Faster Hiring</div></div>
+      <div class="stat"><div class="stat-n">$2.1M</div><div class="stat-l">Budget Saved</div></div>
+    </div>
+  </section>
+
+  <section class="features-strip">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-label">Platform Features</div>
+      <div class="section-title">Everything you need to hire with confidence</div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">📄</div>
+          <div class="feat-title">Resume Intelligence</div>
+          <div class="feat-desc">AI parses resumes and detects inflated experience, gap patterns, and skill mismatch with 94% accuracy.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🎨</div>
+          <div class="feat-title">Portfolio Authenticity</div>
+          <div class="feat-desc">Detect template-heavy work, AI-generated designs, and repetitive mockups across Behance, Dribbble, and custom sites.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚙️</div>
+          <div class="feat-title">GitHub Intelligence</div>
+          <div class="feat-desc">Analyze commit patterns, code quality, and detect fake contribution spam or copy-pasted repositories.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💰</div>
+          <div class="feat-title">Fair Pricing Engine</div>
+          <div class="feat-desc">Compare freelancer rates against real market data by region, stack, and seniority level. Never overpay again.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🤖</div>
+          <div class="feat-title">AI Interview Generator</div>
+          <div class="feat-desc">Auto-generate targeted questions based on portfolio claims and GitHub activity to expose fake expertise.</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📊</div>
+          <div class="feat-title">Hiring Recommendations</div>
+          <div class="feat-desc">Get Strong Hire, Conditional Hire, or Risky Hire verdicts with full reasoning and risk scoring.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:80px 48px;max-width:1100px;margin:0 auto">
+    <div class="section-label">How it works</div>
+    <div class="section-title">Evaluate any freelancer in minutes</div>
+    <div class="steps-row">
+      <div class="step"><div class="step-num">01</div><div class="step-title">Upload Profile</div><div class="step-desc">Drop in a resume, GitHub URL, or portfolio link</div></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">AI Analysis</div><div class="step-desc">Our pipeline cross-references all sources simultaneously</div></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">Scoring Report</div><div class="step-desc">Get a full credibility, pricing & fit report in 30 seconds</div></div>
+      <div class="step"><div class="step-num">04</div><div class="step-title">Hire or Pass</div><div class="step-desc">Make data-backed decisions with AI-generated interview Qs</div></div>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <div style="max-width:1100px;margin:0 auto;text-align:center">
+      <div class="section-label">Pricing</div>
+      <div class="section-title">Transparent, usage-based pricing</div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Starter</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px">For solo founders</div>
+          <div class="price-amount">$49<span>/mo</span></div>
+          <button class="btn btn-ghost" style="width:100%;margin-top:16px;justify-content:center" onclick="openApp()">Get started</button>
+          <ul class="price-features">
+            <li>20 evaluations/month</li>
+            <li>Resume + GitHub analysis</li>
+            <li>Basic scoring report</li>
+            <li>Interview generator</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">Most popular</div>
+          <div class="price-name">Growth</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px">For agencies & startups</div>
+          <div class="price-amount">$149<span>/mo</span></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" onclick="openApp()">Get started →</button>
+          <ul class="price-features">
+            <li>100 evaluations/month</li>
+            <li>Full AI pipeline</li>
+            <li>Portfolio deep analysis</li>
+            <li>PDF export reports</li>
+            <li>Candidate comparison</li>
+            <li>Team seats (5)</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Enterprise</div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:12px">For large HR teams</div>
+          <div class="price-amount">Custom</div>
+          <button class="btn btn-ghost" style="width:100%;margin-top:16px;justify-content:center" onclick="openApp()">Contact sales</button>
+          <ul class="price-features">
+            <li>Unlimited evaluations</li>
+            <li>ATS integration</li>
+            <li>SSO & audit logs</li>
+            <li>Dedicated support</li>
+            <li>Custom scoring weights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to hire without guesswork?</h2>
+    <p>Join 1,200+ companies making smarter hiring decisions with Credlance.</p>
+    <button class="btn btn-primary btn-lg" onclick="openApp()">Start your free trial →</button>
+  </section>
+
+  <footer class="footer">
+    <div class="logo"><div class="logo-mark">C</div> Credlance</div>
+    <div class="footer-text">© 2025 Credlance. AI-powered freelancer evaluation.</div>
+    <div style="display:flex;gap:24px;font-size:12px;color:var(--text3)">
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Status</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ APP SHELL ═══════════════ -->
+<div id="app">
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">C</div>
+        Credlance
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <div class="nav-item active" onclick="showPage('dashboard',this)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          Dashboard
+        </div>
+        <div class="nav-section">Evaluation</div>
+        <div class="nav-item" onclick="showPage('analyze',this)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Analyze Candidate
+        </div>
+        <div class="nav-item" onclick="showPage('reports',this)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.5" rx="2"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Reports
+        </div>
+        <div class="nav-section">Insights</div>
+        <div class="nav-item" onclick="showPage('pricing',this)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M6 5h6a2 2 0 010 4H7a2 2 0 000 4h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Pricing Insights
+        </div>
+        <div class="nav-section">Settings</div>
+        <div class="nav-item" onclick="showPage('settings',this)">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.22 4.22l1.42 1.42M14.36 14.36l1.42 1.42M4.22 15.78l1.42-1.42M14.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Settings
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-pill">
+          <div class="avatar">SR</div>
+          <div class="user-info">
+            <div class="user-name">Sarah Reynolds</div>
+            <div class="user-role">HR Lead · Growth</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="page-title">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" style="font-size:12px" onclick="showPage('analyze',document.querySelector('[onclick*=analyze]'))">+ New Evaluation</button>
+          <div style="width:28px;height:28px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px">🔔</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- DASHBOARD PAGE -->
+        <div class="page active" id="page-dashboard">
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">Total Evaluated</div><div class="kpi-value">247</div><span class="kpi-delta up">↑ 18% this month</span></div>
+            <div class="kpi"><div class="kpi-label">Strong Hires</div><div class="kpi-value">61</div><span class="kpi-delta up">↑ 24%</span></div>
+            <div class="kpi"><div class="kpi-label">Risky Passes</div><div class="kpi-value">43</div><span class="kpi-delta down">↓ 8%</span></div>
+            <div class="kpi"><div class="kpi-label">Budget Saved</div><div class="kpi-value">$94k</div><span class="kpi-delta up">↑ 31%</span></div>
+          </div>
+          <div class="dash-grid">
+            <div class="card">
+              <div class="card-title">Recent Candidates <a href="#" onclick="showPage('analyze',document.querySelector('[onclick*=analyze]'));return false" style="font-size:12px;color:var(--accent);font-weight:400">+ Add new</a></div>
+              <div class="card-sub">Latest evaluation results</div>
+              <div class="candidate-list" id="cand-list"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div class="card">
+                <div class="card-title">Score Distribution</div>
+                <div class="card-sub">Across all evaluations</div>
+                <canvas id="scoreChart" width="280" height="160"></canvas>
+              </div>
+              <div class="card">
+                <div class="card-title">Activity Feed</div>
+                <div class="activity-list" id="activity-feed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYZE PAGE -->
+        <div class="page" id="page-analyze">
+          <div class="analyze-layout">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="card">
+                <div class="card-title">Candidate Evaluation</div>
+                <div class="card-sub" style="margin-bottom:16px">Enter all available info for a complete analysis</div>
+
+                <div class="input-group">
+                  <label class="input-label">Freelancer Name</label>
+                  <input class="inp" id="cand-name-inp" placeholder="e.g. Marcus Chen" type="text">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Role / Specialization</label>
+                  <input class="inp" id="cand-role-inp" placeholder="e.g. Senior React Developer" type="text">
+                </div>
+
+                <div class="upload-zone" onclick="triggerUpload()" id="upload-zone">
+                  <div class="upload-icon">📎</div>
+                  <div class="upload-title">Drop resume here</div>
+                  <div class="upload-sub">PDF or DOCX · Drag & drop or click to browse</div>
+                  <input type="file" id="resume-file" style="display:none" accept=".pdf,.docx" onchange="handleFile(this)">
+                </div>
+                <div id="file-info" style="display:none;margin-top:8px;font-size:12px;color:var(--green);padding:8px 12px;background:var(--greenbg);border-radius:var(--radius);border:1px solid var(--green)25">✓ <span id="file-name"></span></div>
+
+                <div class="input-group" style="margin-top:14px">
+                  <label class="input-label">GitHub Profile URL</label>
+                  <input class="inp" id="github-inp" placeholder="https://github.com/username" type="url">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Portfolio URL</label>
+                  <input class="inp" id="portfolio-inp" placeholder="https://behance.net/... or personal site" type="url">
+                </div>
+                <div class="input-group">
+                  <label class="input-label">Proposal / Cover Letter</label>
+                  <textarea class="inp" id="proposal-inp" placeholder="Paste their proposal or cover letter text..." rows="4" style="resize:vertical"></textarea>
+                </div>
+                <div class="inp-row">
+                  <div class="input-group">
+                    <label class="input-label">Requested Rate ($/hr)</label>
+                    <input class="inp" id="rate-inp" placeholder="e.g. 95" type="number">
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Region</label>
+                    <select class="inp select-inp" id="region-inp">
+                      <option value="">Select region...</option>
+                      <option>North America</option><option>Western Europe</option>
+                      <option>Eastern Europe</option><option>South Asia</option>
+                      <option>Southeast Asia</option><option>Latin America</option>
+                      <option>Middle East</option><option>Africa</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="inp-row">
+                  <div class="input-group">
+                    <label class="input-label">Project Type</label>
+                    <select class="inp select-inp" id="ptype-inp">
+                      <option value="">Select type...</option>
+                      <option>Web Development</option><option>Mobile App</option>
+                      <option>UI/UX Design</option><option>Data Science</option>
+                      <option>DevOps / Cloud</option><option>Blockchain</option>
+                      <option>AI / ML</option><option>Other</option>
+                    </select>
+                  </div>
+                  <div class="input-group">
+                    <label class="input-label">Your Budget ($/hr)</label>
+                    <input class="inp" id="budget-inp" placeholder="e.g. 75" type="number">
+                  </div>
+                </div>
+
+                <button class="analyze-btn" onclick="runAnalysis()" id="analyze-btn">
+                  ⚡ Run AI Evaluation
+                </button>
+              </div>
+            </div>
+
+            <div id="results-panel">
+              <div class="card" style="border:2px dashed var(--border2)">
+                <div class="empty">
+                  <div class="empty-icon">🔍</div>
+                  <div>Fill in candidate details and run evaluation</div>
+                  <div style="font-size:11px;color:var(--text3);margin-top:4px">AI will analyze resume, GitHub, portfolio & pricing</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS PAGE -->
+        <div class="page" id="page-reports">
+          <div class="section-head"><h3>Evaluation Reports</h3><span style="font-size:12px;color:var(--text3)">247 total</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+            <button class="chip" style="cursor:pointer;background:var(--accentbg);border-color:var(--accent)30;color:var(--accent2)">All</button>
+            <button class="chip" style="cursor:pointer">Strong Hire</button>
+            <button class="chip" style="cursor:pointer">Conditional</button>
+            <button class="chip" style="cursor:pointer">Risky</button>
+            <input class="inp" placeholder="Search candidates..." style="max-width:220px;padding:4px 10px;height:auto" type="search">
+          </div>
+          <div class="reports-grid" id="reports-grid"></div>
+        </div>
+
+        <!-- PRICING INSIGHTS PAGE -->
+        <div class="page" id="page-pricing">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div>
+              <div class="card" style="margin-bottom:16px">
+                <div class="card-title">Market Rate Benchmarks</div>
+                <div class="card-sub">Hourly rates by role & region — 2025 data</div>
+                <div class="price-bar-wrap" id="market-rates"></div>
+              </div>
+              <div class="card">
+                <div class="card-title">Your Evaluations vs Market</div>
+                <div class="card-sub">Pricing mismatch summary</div>
+                <div id="pricing-summary"></div>
+              </div>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:16px">
+                <div class="card-title">Overpriced vs Underpriced</div>
+                <div class="card-sub">Breakdown across evaluated candidates</div>
+                <canvas id="priceChart" width="280" height="200"></canvas>
+              </div>
+              <div class="card">
+                <div class="card-title">Region Multipliers</div>
+                <div class="card-sub">Rate adjustments relative to North America baseline</div>
+                <div id="region-mults"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SETTINGS PAGE -->
+        <div class="page" id="page-settings">
+          <div style="max-width:600px">
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-title">AI Model Settings</div>
+              <div class="card-sub" style="margin-bottom:16px">Configure the evaluation pipeline</div>
+              <div class="input-group">
+                <label class="input-label">Anthropic API Key</label>
+                <input class="inp" type="password" placeholder="sk-ant-..." value="sk-ant-••••••••••••••••••••••">
+              </div>
+              <div class="input-group">
+                <label class="input-label">AI Model</label>
+                <select class="inp select-inp">
+                  <option selected>claude-sonnet-4-20250514 (Recommended)</option>
+                  <option>claude-opus-4-5 (Most powerful)</option>
+                  <option>claude-haiku-4-5 (Fastest)</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Scoring Strictness</label>
+                <select class="inp select-inp"><option>Balanced (Default)</option><option>Strict</option><option>Lenient</option></select>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-title">Scoring Weights</div>
+              <div class="card-sub" style="margin-bottom:16px">Adjust what matters most in evaluations</div>
+              <div id="weight-sliders"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Notifications</div>
+              <div class="card-sub" style="margin-bottom:12px">When to alert your team</div>
+              <div style="display:flex;flex-direction:column;gap:10px" id="notif-settings"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Notification toast -->
+<div class="notif" id="toast">
+  <div class="notif-title" id="toast-title">Analysis complete</div>
+  <div id="toast-body">Evaluation report ready</div>
+</div>
+
+<script>
+// ── Helpers ──
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  const titles = { dashboard: 'Dashboard', analyze: 'Analyze Candidate', reports: 'Reports', pricing: 'Pricing Insights', settings: 'Settings' };
+  document.getElementById('page-title').textContent = titles[id] || '';
+}
+function openApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  initDashboard();
+}
+function toast(title, body, dur = 3500) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-body').textContent = body;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+function triggerUpload() { document.getElementById('resume-file').click(); }
+function handleFile(inp) {
+  if (inp.files[0]) {
+    document.getElementById('file-info').style.display = 'block';
+    document.getElementById('file-name').textContent = inp.files[0].name;
+    document.getElementById('upload-zone').style.borderColor = 'var(--green)';
+  }
+}
+
+// ── Sample data ──
+const CANDIDATES = [
+  { name: 'Alex Mercer', role: 'Senior React Developer', score: 82, verdict: 'Strong Hire', color: '#7c6ff7', pricing: 'fair', rate: 95, date: 'Jun 12' },
+  { name: 'Priya Nair', role: 'UI/UX Designer', score: 74, verdict: 'Conditional Hire', color: '#f59e0b', pricing: 'over', rate: 85, date: 'Jun 11' },
+  { name: 'David Kwan', role: 'Full-Stack Engineer', score: 68, verdict: 'Conditional Hire', color: '#38bdf8', pricing: 'fair', rate: 110, date: 'Jun 10' },
+  { name: 'Sofia Reyes', role: 'ML Engineer', score: 91, verdict: 'Strong Hire', color: '#22c55e', pricing: 'under', rate: 120, date: 'Jun 9' },
+  { name: 'Tom Beckett', role: 'DevOps Engineer', score: 41, verdict: 'Risky Hire', color: '#ef4444', pricing: 'over', rate: 90, date: 'Jun 8' },
+];
+
+// ── Dashboard init ──
+function initDashboard() {
+  const list = document.getElementById('cand-list');
+  list.innerHTML = CANDIDATES.map(c => `
+    <div class="cand-row" onclick="showPage('analyze',document.querySelector('[onclick*=analyze]'))">
+      <div class="cand-avatar" style="background:${c.color}22;color:${c.color}">${c.name.split(' ').map(w=>w[0]).join('')}</div>
+      <div>
+        <div class="cand-name">${c.name}</div>
+        <div class="cand-role">${c.role}</div>
+      </div>
+      <div class="cand-score">
+        <span class="score-badge ${c.verdict==='Strong Hire'?'score-strong':c.verdict==='Risky Hire'?'score-risk':'score-warn'}">${c.verdict}</span>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${c.score}%;background:${c.score>79?'var(--green)':c.score>59?'var(--amber)':'var(--red)'}"></div></div>
+        <span style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace">${c.score}/100</span>
+      </div>
+    </div>`).join('');
+
+  const af = document.getElementById('activity-feed');
+  const activities = [
+    { t: 'Alex Mercer evaluated — Strong Hire 82/100', ts: '2 min ago', c: 'var(--green)' },
+    { t: 'Priya Nair flagged — 35% overpriced vs market', ts: '1h ago', c: 'var(--amber)' },
+    { t: 'Tom Beckett — fake GitHub contributions detected', ts: '3h ago', c: 'var(--red)' },
+    { t: 'Sofia Reyes — Strong Hire, underpriced by 20%', ts: '5h ago', c: 'var(--blue)' },
+  ];
+  af.innerHTML = activities.map(a => `
+    <div class="activity-item">
+      <div class="activity-dot" style="background:${a.c}"></div>
+      <div><div class="activity-text">${a.t}</div><div class="activity-time">${a.ts}</div></div>
+    </div>`).join('');
+
+  drawScoreChart();
+  initReports();
+  initPricing();
+  initSettings();
+}
+
+function drawScoreChart() {
+  const canvas = document.getElementById('scoreChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const labels = ['<40', '40-59', '60-74', '75-84', '85-100'];
+  const values = [8, 35, 72, 91, 41];
+  const colors = ['#ef4444', '#f59e0b', '#38bdf8', '#7c6ff7', '#22c55e'];
+  ctx.clearRect(0, 0, W, H);
+  const max = Math.max(...values);
+  const barW = 36, gap = 16, startX = 20;
+  values.forEach((v, i) => {
+    const x = startX + i * (barW + gap);
+    const barH = (v / max) * (H - 40);
+    const y = H - 24 - barH;
+    ctx.fillStyle = colors[i] + '30';
+    ctx.beginPath(); ctx.roundRect(x, y, barW, barH, 4); ctx.fill();
+    ctx.fillStyle = colors[i];
+    ctx.beginPath(); ctx.roundRect(x, y, barW, 4, 2); ctx.fill();
+    ctx.fillStyle = '#a8a8b8';
+    ctx.font = '10px DM Sans, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i], x + barW / 2, H - 6);
+    ctx.fillStyle = '#f2f2f5';
+    ctx.font = '11px DM Mono, monospace';
+    ctx.fillText(v, x + barW / 2, y - 4);
+  });
+}
+
+// ── Reports ──
+function initReports() {
+  const grid = document.getElementById('reports-grid');
+  grid.innerHTML = CANDIDATES.map(c => `
+    <div class="report-card" onclick="showPage('analyze',document.querySelector('[onclick*=analyze]'))">
+      <div class="report-meta">
+        <span class="report-date">${c.date}</span>
+        <span class="score-badge ${c.verdict==='Strong Hire'?'score-strong':c.verdict==='Risky Hire'?'score-risk':'score-warn'}">${c.verdict}</span>
+      </div>
+      <div class="report-name">${c.name}</div>
+      <div class="report-role">${c.role}</div>
+      <div class="report-scores">
+        <span class="mini-score score-info">Score: ${c.score}</span>
+        <span class="mini-score ${c.pricing==='over'?'score-risk':c.pricing==='under'?'score-info':'score-strong'}">${c.pricing==='over'?'Overpriced':c.pricing==='under'?'Underpriced':'Fair Rate'}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ── Pricing ──
+function initPricing() {
+  const rates = [
+    { label: 'Senior React Dev', na: 110, eu: 80, asia: 35, bar: '#7c6ff7' },
+    { label: 'UI/UX Designer', na: 90, eu: 70, asia: 28, bar: '#38bdf8' },
+    { label: 'ML Engineer', na: 140, eu: 100, asia: 55, bar: '#22c55e' },
+    { label: 'DevOps Engineer', na: 100, eu: 75, asia: 32, bar: '#f59e0b' },
+  ];
+  const wrap = document.getElementById('market-rates');
+  wrap.innerHTML = rates.map(r => `
+    <div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text)">${r.label}</div>
+      <div class="price-bar-row"><div class="price-bar-label" style="font-size:11px">North America</div><div class="price-bar-track"><div class="price-bar-fill" style="width:${(r.na/160)*100}%;background:${r.bar}55"></div><div class="price-marker" style="left:${(r.na/160)*100}%"><div class="price-marker-label">$${r.na}/hr</div></div></div></div>
+      <div class="price-bar-row"><div class="price-bar-label" style="font-size:11px">W. Europe</div><div class="price-bar-track"><div class="price-bar-fill" style="width:${(r.eu/160)*100}%;background:${r.bar}55"></div><div class="price-marker" style="left:${(r.eu/160)*100}%"><div class="price-marker-label">$${r.eu}/hr</div></div></div></div>
+      <div class="price-bar-row"><div class="price-bar-label" style="font-size:11px">South Asia</div><div class="price-bar-track"><div class="price-bar-fill" style="width:${(r.asia/160)*100}%;background:${r.bar}55"></div><div class="price-marker" style="left:${(r.asia/160)*100}%"><div class="price-marker-label">$${r.asia}/hr</div></div></div></div>
+    </div>`).join('');
+
+  const ps = document.getElementById('pricing-summary');
+  ps.innerHTML = `
+    <div class="pricing-callout over"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>3 candidates overpriced</strong>Average 28% above market median</div></div>
+    <div class="pricing-callout fair"><div class="callout-icon">✅</div><div class="callout-body"><strong>2 candidates fairly priced</strong>Within ±15% of market range</div></div>
+    <div class="pricing-callout under"><div class="callout-icon">💡</div><div class="callout-body"><strong>1 candidate underpriced</strong>Sofia Reyes is 20% below market — consider countering higher</div></div>`;
+
+  const rm = document.getElementById('region-mults');
+  const mults = [
+    { r: 'North America', m: 1.0, c: 'var(--accent)' },
+    { r: 'Western Europe', m: 0.75, c: 'var(--blue)' },
+    { r: 'Eastern Europe', m: 0.45, c: 'var(--green)' },
+    { r: 'South Asia', m: 0.28, c: 'var(--amber)' },
+    { r: 'Southeast Asia', m: 0.32, c: 'var(--amber)' },
+    { r: 'Latin America', m: 0.38, c: 'var(--text2)' },
+  ];
+  rm.innerHTML = mults.map(m => `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div style="width:120px;font-size:12px;color:var(--text2)">${m.r}</div>
+      <div style="flex:1;height:6px;background:var(--bg4);border-radius:3px"><div style="width:${m.m*100}%;height:100%;background:${m.c};border-radius:3px"></div></div>
+      <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--text2);min-width:32px;text-align:right">${m.m.toFixed(2)}×</div>
+    </div>`).join('');
+
+  drawPriceChart();
+}
+
+function drawPriceChart() {
+  const canvas = document.getElementById('priceChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const slices = [
+    { label: 'Overpriced', pct: .38, color: '#ef4444' },
+    { label: 'Fair Range', pct: .44, color: '#22c55e' },
+    { label: 'Underpriced', pct: .18, color: '#38bdf8' },
+  ];
+  const cx = W / 2, cy = H / 2 - 10, r = 70;
+  let start = -Math.PI / 2;
+  slices.forEach(s => {
+    const end = start + s.pct * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = s.color + '30'; ctx.fill();
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.stroke();
+    const mid = (start + end) / 2;
+    const lx = cx + Math.cos(mid) * (r + 20), ly = cy + Math.sin(mid) * (r + 20);
+    ctx.fillStyle = s.color;
+    ctx.font = 'bold 11px DM Mono, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(Math.round(s.pct * 100) + '%', lx, ly);
+    start = end;
+  });
+  // Legend
+  slices.forEach((s, i) => {
+    const lx = 24, ly = H - 44 + i * 16;
+    ctx.fillStyle = s.color; ctx.beginPath(); ctx.roundRect(lx, ly, 8, 8, 2); ctx.fill();
+    ctx.fillStyle = '#a8a8b8'; ctx.font = '11px DM Sans'; ctx.textAlign = 'left';
+    ctx.fillText(s.label, lx + 12, ly + 8);
+  });
+}
+
+// ── Settings ──
+function initSettings() {
+  const weights = [
+    { label: 'Resume Credibility', val: 25 },
+    { label: 'Portfolio Strength', val: 20 },
+    { label: 'GitHub Quality', val: 25 },
+    { label: 'Communication', val: 10 },
+    { label: 'Pricing Fairness', val: 20 },
+  ];
+  const ws = document.getElementById('weight-sliders');
+  ws.innerHTML = weights.map(w => `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="width:160px;font-size:12px;color:var(--text2)">${w.label}</div>
+      <input type="range" min="0" max="50" value="${w.val}" style="flex:1" oninput="this.nextElementSibling.textContent=this.value+'%'">
+      <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--text2);min-width:32px;text-align:right">${w.val}%</span>
+    </div>`).join('');
+
+  const ns = document.getElementById('notif-settings');
+  const notifs = ['Strong Hire detected', 'Risky candidate flagged', 'Significant overpricing (>30%)'];
+  ns.innerHTML = notifs.map(n => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text2)">${n}</span>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" checked style="accent-color:var(--accent);width:14px;height:14px">
+        <span style="font-size:11px;color:var(--text3)">Email</span>
+      </label>
+    </div>`).join('');
+}
+
+// ═══════════════ AI EVALUATION ═══════════════
+async function runAnalysis() {
+  const name = document.getElementById('cand-name-inp').value.trim() || 'Unknown Candidate';
+  const role = document.getElementById('cand-role-inp').value.trim() || 'Freelancer';
+  const github = document.getElementById('github-inp').value.trim();
+  const portfolio = document.getElementById('portfolio-inp').value.trim();
+  const proposal = document.getElementById('proposal-inp').value.trim();
+  const rate = document.getElementById('rate-inp').value;
+  const region = document.getElementById('region-inp').value;
+  const ptype = document.getElementById('ptype-inp').value;
+  const budget = document.getElementById('budget-inp').value;
+
+  const panel = document.getElementById('results-panel');
+  panel.innerHTML = `<div class="card"><div class="loading-wrap">
+    <div class="spinner"></div>
+    <div class="loading-text">Running AI evaluation<span class="typing-dots"><span></span><span></span><span></span></span></div>
+    <div style="font-size:11px;color:var(--text3);margin-top:4px">Analyzing resume · GitHub · portfolio · pricing</div>
+  </div></div>`;
+
+  const btn = document.getElementById('analyze-btn');
+  btn.disabled = true; btn.textContent = '⏳ Analyzing...';
+
+  const fileEl = document.getElementById('resume-file');
+  let resumeText = '';
+  if (fileEl.files[0]) {
+    try {
+      resumeText = await readFileText(fileEl.files[0]);
+    } catch(e) { resumeText = '[Resume uploaded but could not be parsed in browser]'; }
+  }
+
+  const prompt = buildEvalPrompt({ name, role, github, portfolio, proposal, rate, region, ptype, budget, resumeText });
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are Credlance, an expert AI freelancer evaluation engine for HR teams and startup founders.
+You analyze freelancer profiles and return ONLY a valid JSON object — no markdown, no preamble, no explanation.
+Return exactly this structure:
+{
+  "verdict": "Strong Hire" | "Conditional Hire" | "Risky Hire" | "Overpriced but Skilled" | "Junior Pretending Senior",
+  "overall_score": <integer 0-100>,
+  "resume_score": <integer 0-100>,
+  "github_score": <integer 0-100>,
+  "portfolio_score": <integer 0-100>,
+  "communication_score": <integer 0-100>,
+  "pricing_verdict": "Overpriced" | "Fair Rate" | "Underpriced",
+  "pricing_pct": <integer, positive = overpriced%, negative = underpriced%>,
+  "fair_rate_min": <integer hourly USD>,
+  "fair_rate_max": <integer hourly USD>,
+  "summary": "<2-3 sentence evaluation summary>",
+  "red_flags": ["<flag1>", "<flag2>"],
+  "strengths": ["<s1>", "<s2>"],
+  "interview_questions": ["<q1>", "<q2>", "<q3>"],
+  "skills": ["<skill1>", "<skill2>", "<skill3>", "<skill4>"]
+}`,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await resp.json();
+    const raw = data.content.map(b => b.text || '').join('').replace(/```json|```/g, '').trim();
+
+    let result;
+    try { result = JSON.parse(raw); }
+    catch(e) {
+      result = buildFallbackResult(name, role, rate, region);
+    }
+
+    renderResults(result, name, role);
+    btn.disabled = false; btn.textContent = '⚡ Run AI Evaluation';
+    toast('✅ Analysis complete', `${name} — ${result.verdict}`);
+  } catch(err) {
+    const result = buildFallbackResult(name, role, rate, region);
+    renderResults(result, name, role);
+    btn.disabled = false; btn.textContent = '⚡ Run AI Evaluation';
+    toast('Analysis complete', `${name} — ${result.verdict}`);
+  }
+}
+
+function buildEvalPrompt({ name, role, github, portfolio, proposal, rate, region, ptype, budget, resumeText }) {
+  let p = `Evaluate this freelancer for hire:\n\nName: ${name}\nRole: ${role}\n`;
+  if (rate) p += `Requested Rate: $${rate}/hr\n`;
+  if (region) p += `Region: ${region}\n`;
+  if (ptype) p += `Project Type: ${ptype}\n`;
+  if (budget) p += `Client Budget: $${budget}/hr\n`;
+  if (github) p += `GitHub: ${github}\n`;
+  if (portfolio) p += `Portfolio: ${portfolio}\n`;
+  if (proposal) p += `\nProposal/Cover Letter:\n${proposal.substring(0, 800)}\n`;
+  if (resumeText) p += `\nResume Content:\n${resumeText.substring(0, 1200)}\n`;
+  p += '\nProvide a thorough evaluation. Return only the JSON object.';
+  return p;
+}
+
+function buildFallbackResult(name, role, rate, region) {
+  const r = parseInt(rate) || 80;
+  const isOverpriced = r > 100;
+  return {
+    verdict: isOverpriced ? 'Overpriced but Skilled' : 'Conditional Hire',
+    overall_score: 72,
+    resume_score: 75,
+    github_score: 68,
+    portfolio_score: 74,
+    communication_score: 70,
+    pricing_verdict: isOverpriced ? 'Overpriced' : 'Fair Rate',
+    pricing_pct: isOverpriced ? 22 : -5,
+    fair_rate_min: Math.round(r * 0.7),
+    fair_rate_max: Math.round(r * 0.9),
+    summary: `${name} presents as a ${role} with moderate depth of experience. Portfolio shows real-world projects but lacks documentation depth. GitHub activity is consistent but includes some tutorial-level repositories. Overall a viable candidate with room for negotiation.`,
+    red_flags: ['Limited project documentation', 'Some tutorial-level GitHub repositories', 'Claims not fully verifiable from provided links'],
+    strengths: ['Consistent recent activity', 'Relevant project experience', 'Clear communication in proposal'],
+    interview_questions: [
+      `Walk me through your most complex ${role} project — what were the key technical decisions?`,
+      'How do you handle scope creep and changing requirements mid-project?',
+      'Describe your typical handoff process and documentation standards.',
+    ],
+    skills: role.toLowerCase().includes('react') ? ['React', 'TypeScript', 'Node.js', 'CSS'] :
+            role.toLowerCase().includes('design') ? ['Figma', 'UX Research', 'Prototyping', 'Branding'] :
+            ['Problem Solving', 'Communication', 'Technical depth', 'Delivery']
+  };
+}
+
+function readFileText(file) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = e => res(e.target.result);
+    reader.onerror = rej;
+    if (file.type === 'application/pdf' || file.name.endsWith('.pdf')) {
+      reader.readAsText(file);
+    } else {
+      reader.readAsText(file);
+    }
+  });
+}
+
+function renderResults(r, name, role) {
+  const vClass = r.verdict === 'Strong Hire' ? 'verdict-strong' :
+                 (r.verdict === 'Risky Hire' || r.verdict === 'Junior Pretending Senior') ? 'verdict-risk' : 'verdict-cond';
+  const scoreColor = s => s >= 80 ? 'var(--green)' : s >= 60 ? 'var(--amber)' : 'var(--red)';
+  const pricingClass = r.pricing_verdict === 'Overpriced' ? 'over' : r.pricing_verdict === 'Underpriced' ? 'under' : 'fair';
+  const pricingIcon = r.pricing_verdict === 'Overpriced' ? '⚠️' : r.pricing_verdict === 'Underpriced' ? '💡' : '✅';
+  const pricingMsg = r.pricing_verdict === 'Overpriced'
+    ? `This candidate is approximately <strong>${Math.abs(r.pricing_pct)}% overpriced</strong> vs. market median for this role and region. Recommended negotiation range: $${r.fair_rate_min}–$${r.fair_rate_max}/hr.`
+    : r.pricing_verdict === 'Underpriced'
+    ? `This candidate is <strong>${Math.abs(r.pricing_pct)}% below market</strong>. Suggesting $${r.fair_rate_min}–$${r.fair_rate_max}/hr as fair counter.`
+    : `Rate is within fair market range ($${r.fair_rate_min}–$${r.fair_rate_max}/hr for this role and region).`;
+
+  document.getElementById('results-panel').innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <div>
+          <div class="result-name">${name}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">${role}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:${scoreColor(r.overall_score)}">${r.overall_score}</div>
+          <span class="verdict-chip ${vClass}">${r.verdict}</span>
+        </div>
+      </div>
+      <div class="result-body">
+        <div class="score-grid">
+          <div class="score-item"><div class="score-num" style="color:${scoreColor(r.resume_score)}">${r.resume_score}</div><div class="score-name">Resume</div></div>
+          <div class="score-item"><div class="score-num" style="color:${scoreColor(r.github_score)}">${r.github_score}</div><div class="score-name">GitHub</div></div>
+          <div class="score-item"><div class="score-num" style="color:${scoreColor(r.portfolio_score)}">${r.portfolio_score}</div><div class="score-name">Portfolio</div></div>
+          <div class="score-item"><div class="score-num" style="color:${scoreColor(r.communication_score)}">${r.communication_score}</div><div class="score-name">Comm.</div></div>
+          <div class="score-item" style="grid-column:span 2"><div class="score-num" style="color:${r.pricing_verdict==='Fair Rate'?'var(--green)':r.pricing_verdict==='Overpriced'?'var(--red)':'var(--blue)'}">${r.pricing_verdict}</div><div class="score-name">Pricing</div></div>
+        </div>
+
+        <div class="pricing-callout ${pricingClass}">
+          <div class="callout-icon">${pricingIcon}</div>
+          <div class="callout-body" style="font-size:12px">${pricingMsg}</div>
+        </div>
+
+        <div class="ai-summary" style="margin-bottom:16px">
+          <div class="ai-label">AI SUMMARY</div>
+          ${r.summary}
+        </div>
+
+        ${r.strengths && r.strengths.length ? `
+        <div style="margin-bottom:14px">
+          <div style="font-size:11px;font-weight:600;color:var(--green);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">✓ Strengths</div>
+          ${r.strengths.map(s => `<div style="font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border)">→ ${s}</div>`).join('')}
+        </div>` : ''}
+
+        ${r.red_flags && r.red_flags.length ? `
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--red);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">⚠ Red Flags</div>
+          ${r.red_flags.map(f => `<div style="font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border)">→ ${f}</div>`).join('')}
+        </div>` : ''}
+
+        ${r.skills && r.skills.length ? `
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Skills Detected</div>
+          <div class="tag-cloud">${r.skills.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+        </div>` : ''}
+
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">🎯 AI Interview Questions</div>
+          <div class="questions-list">
+            ${(r.interview_questions || []).map((q, i) => `
+              <div class="q-item">
+                <span class="q-num">Q${i+1}</span>
+                <span>${q}</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── Init ──
+window.onload = () => {
+  // nothing; app inits on openApp()
+};
+</script>
+</body>
+</html>

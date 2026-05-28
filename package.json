@@ -1,0 +1,14 @@
+{
+  "name": "credlance",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "lint": "npm --workspace frontend run lint",
+    "backend": "cd backend && uvicorn app.main:app --reload --port 8000"
+  }
+}
