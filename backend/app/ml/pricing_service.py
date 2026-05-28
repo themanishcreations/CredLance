@@ -64,7 +64,6 @@ class MLPricingService:
             "country": country,
             "project_text": project_type,
             "experience_years": float(experience_years),
-            "expected_rate_usd": float(expected_rate_usd),
         }
         try:
             frame = pd.DataFrame([record])

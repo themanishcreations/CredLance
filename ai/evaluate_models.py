@@ -20,7 +20,7 @@ def main() -> None:
         raise SystemExit("Missing processed data. Run python ai/train_pricing_ensemble.py first.")
     artifact = joblib.load(MODEL_PATH)
     data = pd.read_csv(DATA_PATH)
-    features = data[["country", "project_text", "experience_years", "expected_rate_usd"]]
+    features = data[["country", "project_text", "experience_years"]]
     target = data["hourly_rate_usd"]
     model_input = artifact["preprocessor"].transform(features)
     price_models = artifact.get("price_models") or [artifact["price_model"]]

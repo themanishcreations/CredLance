@@ -23,6 +23,7 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 ARTIFACT_DIR = ROOT.parent / "backend" / "app" / "ml" / "artifacts"
 MODEL_PATH = ARTIFACT_DIR / "pricing_ensemble.joblib"
 METRICS_PATH = ARTIFACT_DIR / "pricing_ensemble_metrics.json"
+MAX_TRAINING_ROWS = 30000
 
 
 def bootstrap_rows() -> list[dict]:
@@ -79,17 +80,18 @@ def normalize_csv(path: Path) -> pd.DataFrame | None:
     except Exception:
         return None
     columns = list(frame.columns)
-    rate_col = first_existing(columns, ["hourly_rate", "hourly rate", "hourly_rate_usd", "rate", "salary_in_usd", "annual_income"])
+    rate_col = first_existing(columns, ["hourly_rate", "hourly rate", "hourly_rate_usd", "rate", "salary_in_usd", "salary_usd", "annual_income", "annual_income_usd"])
     country_col = first_existing(columns, ["country", "employee_residence", "company_location", "region"])
     exp_col = first_existing(columns, ["years_experience", "years of experience", "experience_years", "experience", "experience_level"])
-    skill_col = first_existing(columns, ["skills", "primary_skill", "primary skills", "required_skills", "job_title", "role", "job_category"])
+    skill_col = first_existing(columns, ["skills", "primary_skill", "primary_skills", "primary skills", "required_skills", "job_title", "job_role", "role", "category", "job_category"])
     if not rate_col or not country_col or not exp_col or not skill_col:
         return None
     result = pd.DataFrame()
     result["country"] = frame[country_col].fillna("Unknown").astype(str)
-    result["project_text"] = frame[skill_col].fillna("").astype(str)
+    text_columns = [column for column in ["category", "primary_skills", "job_role", "ai_specialization", "job_title", skill_col] if column in frame.columns]
+    result["project_text"] = frame[text_columns].fillna("").astype(str).agg(" ".join, axis=1)
     result["experience_years"] = frame[exp_col].map(experience_to_years)
-    rates = pd.to_numeric(frame[rate_col], errors="coerce")
+    rates = pd.to_numeric(frame[rate_col].astype(str).str.replace(r"[$,]", "", regex=True), errors="coerce")
     if "annual" in rate_col.lower() or "salary" in rate_col.lower():
         rates = rates / 2080
     result["hourly_rate_usd"] = rates
@@ -130,6 +132,8 @@ def load_training_data() -> pd.DataFrame:
     data["expected_rate_usd"] = pd.to_numeric(data["expected_rate_usd"], errors="coerce").fillna(data["hourly_rate_usd"])
     data = data.dropna(subset=["hourly_rate_usd"])
     data = data[(data["hourly_rate_usd"] >= 3) & (data["hourly_rate_usd"] <= 300)]
+    if len(data) > MAX_TRAINING_ROWS:
+        data = data.sample(n=MAX_TRAINING_ROWS, random_state=42)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     data.to_csv(PROCESSED_DIR / "pricing_training.csv", index=False)
     return data
@@ -145,7 +149,7 @@ def build_preprocessor() -> ColumnTransformer:
         transformers=[
             ("text", TfidfVectorizer(max_features=600, ngram_range=(1, 2)), "project_text"),
             ("country", OneHotEncoder(handle_unknown="ignore"), ["country"]),
-            ("numeric", StandardScaler(), ["experience_years", "expected_rate_usd"]),
+            ("numeric", StandardScaler(), ["experience_years"]),
         ]
     )
 
@@ -153,7 +157,7 @@ def build_preprocessor() -> ColumnTransformer:
 def main() -> None:
     ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     data = load_training_data()
-    features = data[["country", "project_text", "experience_years", "expected_rate_usd"]]
+    features = data[["country", "project_text", "experience_years"]]
     target = data["hourly_rate_usd"]
     x_train, x_test, y_train, y_test = train_test_split(features, target, test_size=0.2, random_state=42)
     preprocessor = build_preprocessor()
@@ -161,8 +165,8 @@ def main() -> None:
     x_test_features = preprocessor.transform(x_test)
     all_features = preprocessor.transform(features)
     price_models = [
-        XGBRegressor(n_estimators=160, max_depth=4, learning_rate=0.05, subsample=0.9, random_state=42),
-        RandomForestRegressor(n_estimators=140, min_samples_leaf=2, random_state=42),
+        XGBRegressor(n_estimators=90, max_depth=4, learning_rate=0.07, subsample=0.9, random_state=42, n_jobs=2),
+        RandomForestRegressor(n_estimators=80, min_samples_leaf=3, random_state=42, n_jobs=2),
         Ridge(alpha=1.0),
     ]
     for model in price_models:

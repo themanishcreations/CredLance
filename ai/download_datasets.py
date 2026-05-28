@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import os
-import subprocess
 from pathlib import Path
+
+from kaggle.api.kaggle_api_extended import KaggleApi
 
 
 ROOT = Path(__file__).resolve().parent
@@ -20,14 +21,13 @@ def main() -> None:
         print("Kaggle credentials missing. Set KAGGLE_USERNAME and KAGGLE_KEY to download datasets.")
         print(f"Training can still run with bootstrap seed data. Raw directory: {RAW_DIR}")
         return
+    api = KaggleApi()
+    api.authenticate()
     for dataset in DATASETS:
         target = RAW_DIR / dataset.split("/")[-1]
         target.mkdir(parents=True, exist_ok=True)
         print(f"Downloading {dataset} -> {target}")
-        subprocess.run(
-            ["kaggle", "datasets", "download", "-d", dataset, "-p", str(target), "--unzip"],
-            check=True,
-        )
+        api.dataset_download_files(dataset, path=str(target), unzip=True)
 
 
 if __name__ == "__main__":
